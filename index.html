@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Workspace 利用ガイド | 株式会社TNK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-mid: #2563eb;
+      --primary-light: #dbeafe;
+      --sidebar-bg: #0a1628;
+      --sidebar-text: #94a3b8;
+      --content-bg: #f0f4f8;
+      --white: #ffffff;
+      --text: #1e293b;
+      --text-sub: #64748b;
+      --border: #e2e8f0;
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --radius: 12px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--content-bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 260px;
+      min-width: 260px;
+      background: var(--sidebar-bg);
+      position: fixed;
+      top: 0; left: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+    .sidebar-header {
+      padding: 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sidebar-logo-wrap {
+      background: white;
+      border-radius: 8px;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .sidebar-logo-wrap img { width: 36px; height: 36px; object-fit: contain; }
+    .sidebar-brand { color: white; font-size: 12px; font-weight: 500; line-height: 1.4; }
+    .sidebar-brand span { color: #60a5fa; font-size: 11px; display: block; }
+
+    .nav-group { padding: 8px 0; }
+    .nav-group-title {
+      color: #475569;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 16px 4px;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 16px;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: all 0.18s;
+      border-left: 3px solid transparent;
+      position: relative;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.04); color: #e2e8f0; }
+    .nav-link.active { color: #93c5fd; background: rgba(29,78,216,0.15); border-left-color: #3b82f6; }
+    .nav-link .ni { font-size: 17px; width: 22px; text-align: center; }
+    .nav-sub { padding-left: 48px; font-size: 12.5px; color: #64748b; padding-top: 2px; padding-bottom: 2px; border-left: 3px solid transparent; }
+    .nav-sub:hover { color: #94a3b8; background: rgba(255,255,255,0.03); }
+    .nav-sub.active { color: #7dd3fc; border-left-color: #38bdf8; }
+
+    /* ── Main ── */
+    .main { margin-left: 260px; flex: 1; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #0f2460 0%, #1d4ed8 55%, #3b82f6 100%);
+      padding: 72px 80px 64px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 380px; height: 380px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: 120px;
+      width: 200px; height: 200px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+    .hero-logo-wrap {
+      background: white;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .hero-logo-wrap img { height: 36px; }
+    .hero-logo-wrap span { font-size: 13px; color: #475569; font-weight: 500; }
+    .hero h1 { font-size: 34px; font-weight: 900; margin-bottom: 14px; line-height: 1.25; letter-spacing: -0.01em; }
+    .hero p { font-size: 15px; opacity: 0.88; margin-bottom: 28px; max-width: 540px; }
+    .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    /* ── Section ── */
+    .section { padding: 60px 80px; max-width: 980px; }
+    .section + .section { border-top: 1px solid var(--border); }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .section-icon {
+      width: 60px; height: 60px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+    .section-icon.blue { background: #dbeafe; }
+    .section-icon.red { background: #fee2e2; }
+    .section-icon.green { background: #d1fae5; }
+    .section-icon.yellow { background: #fef9c3; }
+    .section-icon.purple { background: #ede9fe; }
+    .section-icon.teal { background: #ccfbf1; }
+
+    .section-title { font-size: 26px; font-weight: 800; }
+    .section-desc { color: var(--text-sub); font-size: 14px; margin-top: 4px; }
+
+    h3.subsection {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 36px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--primary);
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 16px 0; }
+
+    .concept-card {
+      background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .concept-card .icon { font-size: 32px; margin-bottom: 10px; }
+    .concept-card h4 { font-size: 15px; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; }
+    .concept-card p { font-size: 13.5px; color: #334155; line-height: 1.75; }
+
+    /* ── Callouts ── */
+    .callout {
+      display: flex;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 18px 0;
+      font-size: 13.5px;
+      line-height: 1.7;
+      align-items: flex-start;
+    }
+    .callout .ci { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .callout b { display: block; font-weight: 700; margin-bottom: 2px; }
+    .callout.info { background: #eff6ff; border-left: 4px solid #3b82f6; }
+    .callout.tip { background: #f0fdf4; border-left: 4px solid var(--green); }
+    .callout.warn { background: #fffbeb; border-left: 4px solid var(--yellow); }
+    .callout.danger { background: #fef2f2; border-left: 4px solid var(--red); }
+
+    /* ── Steps ── */
+    .steps { margin: 20px 0; }
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 22px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 34px; height: 34px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(29,78,216,0.3);
+    }
+    .step-body { padding-top: 4px; }
+    .step-body h4 { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+    .step-body p { font-size: 13.5px; color: var(--text-sub); line-height: 1.75; }
+
+    /* ── Browser mockup ── */
+    .browser {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      margin: 20px 0;
+    }
+    .browser-bar {
+      background: #f1f3f4;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .browser-dots { display: flex; gap: 5px; }
+    .bd { width: 11px; height: 11px; border-radius: 50%; }
+    .bd-r { background: #ff5f57; }
+    .bd-y { background: #febc2e; }
+    .bd-g { background: #28c840; }
+    .browser-url {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      color: #555;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .browser-body { background: white; }
+    .browser-body img { width: 100%; display: block; }
+
+    /* ── Gmail mockup ── */
+    .gmail-mock {
+      display: flex;
+      height: 320px;
+      font-size: 13px;
+    }
+    .gmail-side {
+      width: 180px;
+      background: white;
+      padding: 8px;
+      border-right: 1px solid #f0f0f0;
+      flex-shrink: 0;
+    }
+    .gmail-compose {
+      background: #c2e7ff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .gmail-nav-item {
+      padding: 6px 12px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #202124;
+      margin-bottom: 2px;
+    }
+    .gmail-nav-item.active { background: #fce8e6; font-weight: 700; }
+    .gmail-nav-badge {
+      margin-left: auto;
+      background: var(--primary);
+      color: white;
+      font-size: 11px;
+      border-radius: 10px;
+      padding: 0 6px;
+    }
+    .gmail-main { flex: 1; overflow: hidden; }
+    .gmail-toolbar-mock {
+      padding: 8px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #5f6368;
+    }
+    .gmail-row {
+      display: flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .gmail-row:hover { background: #f2f6fc; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    .gmail-row.unread { background: white; font-weight: 700; }
+    .gmail-row.read { background: #f6f8fc; color: #444; }
+    .gmail-sender { width: 110px; font-size: 13px; overflow: hidden; white-space: nowrap; }
+    .gmail-subject { flex: 1; font-size: 13px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .gmail-date { font-size: 12px; color: #5f6368; white-space: nowrap; }
+    .star { color: #f4b400; }
+    .gmail-att { font-size: 14px; }
+
+    /* ── Drive mockup ── */
+    .drive-mock { padding: 16px; background: white; }
+    .drive-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .drive-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 24px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .drive-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .drive-file {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.15s;
+    }
+    .drive-file:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+    .drive-file-thumb {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+    .drive-file-info { padding: 8px 10px; background: white; }
+    .drive-file-name { font-size: 12px; font-weight: 500; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .drive-file-date { font-size: 11px; color: var(--text-sub); }
+
+    /* ── Sheets mockup ── */
+    .sheets-mock { overflow: auto; max-height: 300px; }
+    .sheets-menu {
+      display: flex;
+      gap: 16px;
+      padding: 4px 16px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: #3c4043;
+    }
+    .sheets-menu span { padding: 4px 0; cursor: pointer; }
+    .sheets-menu span:hover { background: #f1f3f4; }
+    .sheets-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 16px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+    .sheets-tb-btn {
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-size: 12px;
+      color: #444;
+      cursor: pointer;
+    }
+    .sheets-tb-btn:hover { background: #f1f3f4; }
+    .sheets-name-box {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 3px 8px;
+      font-size: 12px;
+      width: 70px;
+      margin-right: 4px;
+    }
+    .sheets-formula {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 3px 8px;
+      font-size: 12px;
+      flex: 1;
+    }
+    .sheets-grid { font-size: 12px; }
+    .sheets-grid table { border-collapse: collapse; width: 100%; }
+    .sheets-grid th {
+      background: #f8f9fa;
+      border: 1px solid #e0e0e0;
+      padding: 4px 12px;
+      font-weight: 400;
+      color: #5f6368;
+      text-align: center;
+      min-width: 80px;
+    }
+    .sheets-grid td {
+      border: 1px solid #e0e0e0;
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+    .sheets-grid td.row-head {
+      background: #f8f9fa;
+      text-align: center;
+      color: #5f6368;
+      font-weight: 400;
+      width: 32px;
+    }
+    .sheets-grid td.selected { background: #e8f0fe; border: 2px solid #1a73e8; }
+    .sheets-grid td.header-cell { background: #e8f5e9; font-weight: 700; }
+
+    /* ── Meet mockup ── */
+    .meet-join {
+      background: #202124;
+      padding: 40px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      min-height: 260px;
+    }
+    .meet-preview {
+      background: #3c4043;
+      border-radius: 16px;
+      width: 220px;
+      height: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .meet-preview-name {
+      font-size: 12px;
+      color: #bdc1c6;
+      margin-top: 8px;
+    }
+    .meet-controls {
+      display: flex;
+      gap: 8px;
+      position: absolute;
+      bottom: 12px;
+    }
+    .meet-ctrl {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .meet-ctrl.on { background: #3c4043; }
+    .meet-ctrl.off { background: #ea4335; }
+    .meet-info { color: white; max-width: 280px; }
+    .meet-info h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .meet-info p { font-size: 13px; color: #9aa0a6; margin-bottom: 20px; }
+    .meet-join-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 24px;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: block;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    /* ── Calendar mockup ── */
+    .cal-mock { background: white; padding: 0; font-size: 12px; }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-title { font-size: 18px; font-weight: 400; color: #3c4043; }
+    .cal-nav-btn {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cal-nav-btn:hover { background: #f1f3f4; }
+    .cal-today-btn {
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      background: white;
+      padding: 4px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .cal-grid { display: flex; overflow: hidden; }
+    .cal-time-col { width: 50px; flex-shrink: 0; }
+    .cal-time-slot {
+      height: 40px;
+      padding-right: 8px;
+      text-align: right;
+      color: #70757a;
+      font-size: 11px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding-top: 2px;
+    }
+    .cal-days { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); }
+    .cal-day-head {
+      text-align: center;
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    .cal-day-name { font-size: 11px; color: #70757a; }
+    .cal-day-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      margin: 0 auto;
+    }
+    .cal-day-num.today { background: var(--primary); color: white; }
+    .cal-slots { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); }
+    .cal-slot {
+      height: 40px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid #f0f0f0;
+      position: relative;
+    }
+    .cal-event {
+      position: absolute;
+      left: 2px; right: 2px;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 500;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .cal-event.blue { background: #1a73e8; color: white; }
+    .cal-event.green { background: #0f9d58; color: white; }
+    .cal-event.orange { background: #e65100; color: white; }
+
+    /* ── Screenshot with annotation overlay ── */
+    .annot-wrap {
+      position: relative;
+      display: block;
+    }
+    .annot-wrap img { width: 100%; display: block; }
+    .annot {
+      position: absolute;
+      background: #ef4444;
+      color: white;
+      border-radius: 50%;
+      width: 26px; height: 26px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      pointer-events: none;
+    }
+    .annot-box {
+      position: absolute;
+      border: 3px solid #ef4444;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    /* ── Tag / Badge ── */
+    .tag {
+      display: inline-block;
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .tag-blue { background: #dbeafe; color: #1e40af; }
+    .tag-green { background: #d1fae5; color: #065f46; }
+    .tag-orange { background: #fef3c7; color: #92400e; }
+    .tag-red { background: #fee2e2; color: #991b1b; }
+
+    /* ── URL display ── */
+    .url-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-family: monospace;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+      word-break: break-all;
+    }
+    .url-box .url-icon { font-size: 16px; flex-shrink: 0; }
+
+    /* ── Auto-save badge ── */
+    .autosave-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #d1fae5;
+      color: #065f46;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 8px 0;
+    }
+
+    /* ── Slide image ── */
+    .slide-img-wrap { margin: 16px 0 20px; }
+    .slide-img-wrap img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      display: block;
+    }
+    .slide-caption {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      text-align: center;
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* ── Fade in ── */
+    .fade { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fade.show { opacity: 1; transform: translateY(0); }
+
+    /* ── Mobile ── */
+    .menu-btn {
+      display: none;
+      position: fixed;
+      top: 12px; left: 12px;
+      z-index: 200;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 99;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+      .sidebar.open { transform: translateX(0); }
+      .overlay.open { display: block; }
+      .main { margin-left: 0; }
+      .section { padding: 48px 24px; }
+      .hero { padding: 60px 24px 48px; }
+      .hero h1 { font-size: 24px; }
+      .menu-btn { display: block; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .meet-join { flex-direction: column; gap: 24px; }
+      .drive-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn">☰</button>
+<div class="overlay" id="overlay"></div>
+
+<!-- ── Sidebar ── -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo-wrap">
+      <img src="images/tnk-logo.png" alt="TNK">
+    </div>
+    <div class="sidebar-brand">
+      株式会社TNK様
+      <span>Google Workspace ガイド</span>
+    </div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">はじめに</div>
+    <a href="#intro" class="nav-link active"><span class="ni">📖</span>はじめに読んでください</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">ツールガイド</div>
+    <a href="#google" class="nav-link"><span class="ni">🌐</span>Googleとは・アカウント</a>
+    <a href="#gmail" class="nav-link"><span class="ni">✉️</span>Gmail（メール）</a>
+    <a href="#drive" class="nav-link"><span class="ni">📁</span>Google Drive</a>
+    <a href="#sheets" class="nav-link"><span class="ni">📊</span>スプレッドシート</a>
+    <a href="#meet" class="nav-link"><span class="ni">🎥</span>Google Meet</a>
+    <a href="#chat" class="nav-link"><span class="ni">💬</span>Google Chat</a>
+    <a href="#calendar" class="nav-link"><span class="ni">📅</span>Google カレンダー</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">CONOCシステム操作ガイド</div>
+    <a href="#sys-intro" class="nav-link"><span class="ni">⚠️</span>使う前に必ずお読みください</a>
+    <a href="#sys-master" class="nav-link"><span class="ni">📋</span>顧客・業者・案件登録</a>
+    <a href="#sys-budget" class="nav-link"><span class="ni">💹</span>実行予算</a>
+    <a href="#sys-payment" class="nav-link"><span class="ni">💰</span>入出金管理・支払明細</a>
+    <a href="#sys-office" class="nav-link"><span class="ni">🏢</span>事務業務（経費・帳票）</a>
+  </div>
+
+  <div class="nav-group" style="margin-top:auto; padding-bottom: 16px;">
+    <div class="nav-group-title">サポート</div>
+    <a href="#support" class="nav-link"><span class="ni">🆘</span>困ったときは</a>
+  </div>
+</nav>
+
+<!-- ── Main ── -->
+<main class="main">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-logo-wrap">
+      <img src="images/tnk-logo.png" alt="株式会社TNK">
+      <span>株式会社TNK様 専用</span>
+    </div>
+    <h1>Google Workspace<br>利用ガイド</h1>
+    <p>システム納品に伴い、Google Workspaceの各ツールをご利用いただくにあたって、基本的な使い方をご説明します。初めての方でも安心してご覧ください。</p>
+    <div class="hero-badges">
+      <span class="hero-badge">✉️ Gmail</span>
+      <span class="hero-badge">📁 Google Drive</span>
+      <span class="hero-badge">📊 スプレッドシート</span>
+      <span class="hero-badge">🎥 Google Meet</span>
+      <span class="hero-badge">📅 カレンダー</span>
+    </div>
+  </div>
+
+  <!-- ── はじめに ── -->
+  <section class="section" id="intro">
+    <div class="section-head fade">
+      <div class="section-icon blue">📖</div>
+      <div>
+        <div class="section-title">はじめに読んでください</div>
+        <div class="section-desc">Google Workspaceを使う前に知っておきたい基本知識</div>
+      </div>
+    </div>
+
+    <div class="callout info fade">
+      <span class="ci">💡</span>
+      <div>
+        <b>このガイドについて</b>
+        IT・クラウドサービスが初めての方にもわかりやすく説明しています。難しい言葉が出てきたときはこのページを参照してください。
+      </div>
+    </div>
+
+    <h3 class="subsection fade">クラウドって何？</h3>
+
+    <div class="grid-2 fade">
+      <div class="concept-card">
+        <div class="icon">🏢</div>
+        <h4>これまでのやり方（ローカル保存）</h4>
+        <p>Excelファイルや書類を、自分のパソコンの中に保存していました。そのパソコンがないと見られません。</p>
+      </div>
+      <div class="concept-card">
+        <div class="icon">☁️</div>
+        <h4>クラウドのやり方</h4>
+        <p>ファイルをインターネット上の「倉庫」に保存します。パソコン・スマホどこからでも、インターネットがあれば見られます。</p>
+      </div>
+    </div>
+
+    <div class="callout tip fade">
+      <span class="ci">✅</span>
+      <div>
+        <b>クラウドのメリット</b>
+        パソコンが壊れてもデータは無事です。複数の人が同時に同じファイルを見たり編集したりできます。
+      </div>
+    </div>
+
+    <h3 class="subsection fade">URLって何？</h3>
+
+    <div class="card fade">
+      <p style="font-size:14px; margin-bottom:12px;">URLとは、インターネット上の「住所」のようなものです。Webサイトやファイルにはそれぞれ固有のURLがあります。</p>
+      <div class="url-box">
+        <span class="url-icon">🔗</span>
+        https://docs.google.com/spreadsheets/d/〇〇〇〇/edit
+      </div>
+      <p style="font-size:13px; color: var(--text-sub); margin-top:10px;">このようなURLをブラウザに貼り付けると、そのファイルが開きます。<br>URLをメールで送ることで、ファイルを相手に共有することができます。</p>
+    </div>
+
+    <h3 class="subsection fade">Googleアカウントについて</h3>
+
+    <div class="grid-3 fade">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:36px; margin-bottom:10px;">📧</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">メールアドレスが<br>あれば使える</div>
+        <div style="font-size:12px; color:var(--text-sub);">@gmail.com のアドレスがGoogleアカウントです</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:36px; margin-bottom:10px;">🔑</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">ログインして使う</div>
+        <div style="font-size:12px; color:var(--text-sub);">メールアドレスとパスワードでログインします</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:36px; margin-bottom:10px;">🛡️</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">パスワードは<br>大切に管理</div>
+        <div style="font-size:12px; color:var(--text-sub);">他人に教えないようにしましょう</div>
+      </div>
+    </div>
+
+    <div class="callout warn fade">
+      <span class="ci">⚠️</span>
+      <div>
+        <b>ログインしたままにしておくと便利ですが…</b>
+        共用パソコンの場合は、使い終わったら必ずログアウトしましょう。右上のアイコン → 「ログアウト」で実行できます。
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Google ── -->
+  <section class="section" id="google">
+    <div class="section-head fade">
+      <div class="section-icon blue">🌐</div>
+      <div>
+        <div class="section-title">Googleとは・Googleアカウント</div>
+        <div class="section-desc">すべてのGoogleサービスの入り口となる基礎知識</div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">Googleとは？</h3>
+
+    <div class="card fade">
+      <p style="font-size:14px; line-height:1.9;">
+        <strong>Google（グーグル）</strong>は、世界最大のインターネット企業です。<br>
+        Google検索・Gmail・Google Drive・Google Mapsなど、多くのサービスを無料（または低コスト）で提供しています。<br>
+        今回ご利用いただくスプレッドシートやMeetなどは、すべてGoogleが運営する「Google Workspace」というサービスです。
+      </p>
+    </div>
+
+    <div class="grid-3 fade">
+      <div class="concept-card">
+        <div class="icon">🔍</div>
+        <h4>Google 検索</h4>
+        <p>わからないことをインターネットで調べるときに使います。google.com にアクセスするだけで使えます。</p>
+      </div>
+      <div class="concept-card">
+        <div class="icon">📦</div>
+        <h4>Google Workspace</h4>
+        <p>今回利用するGmail・Drive・Meet・カレンダー・スプレッドシートをまとめた「仕事用Googleツールセット」です。</p>
+      </div>
+      <div class="concept-card">
+        <div class="icon">🔑</div>
+        <h4>Googleアカウント</h4>
+        <p>すべてのGoogleサービスに共通してログインするための「鍵」です。メールアドレスとパスワードで構成されます。</p>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">Google Chromeブラウザについて</h3>
+
+    <div class="callout info fade">
+      <span class="ci">💡</span>
+      <div>
+        <b>ブラウザとは？</b>
+        インターネットを見るためのアプリです。「Chrome（クローム）」「Edge（エッジ）」「Safari（サファリ）」などがあります。Google WorkspaceはGoogle Chromeとの相性が最も良く、推奨しています。
+      </div>
+    </div>
+
+    <div class="browser fade">
+      <div class="browser-bar">
+        <div class="browser-dots"><div class="bd bd-r"></div><div class="bd bd-y"></div><div class="bd bd-g"></div></div>
+        <div class="browser-url">google.com</div>
+      </div>
+      <div class="browser-body" style="background:#fff; padding:32px 24px; text-align:center;">
+        <div style="font-size:48px; font-weight:900; letter-spacing:-2px; margin-bottom:16px;">
+          <span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span>
+        </div>
+        <div style="display:flex; max-width:480px; margin:0 auto; border:1px solid #dfe1e5; border-radius:24px; padding:10px 20px; align-items:center; gap:10px; box-shadow:0 1px 6px rgba(0,0,0,0.1);">
+          <span style="color:#9aa0a6; font-size:18px;">🔍</span>
+          <span style="color:#9aa0a6; font-size:14px;">検索またはURLを入力</span>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:12px; justify-content:center;">
+          <div style="background:#f1f3f4; border:none; border-radius:4px; padding:8px 20px; font-size:13px; cursor:pointer;">Google 検索</div>
+          <div style="background:#f1f3f4; border:none; border-radius:4px; padding:8px 20px; font-size:13px; cursor:pointer;">I'm Feeling Lucky</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>ChromeはGoogleが作ったブラウザです</h4>
+          <p>パソコンにChromeがインストールされていない場合は、現在お使いのブラウザで「Chrome ダウンロード」と検索してインストールできます。無料です。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Chromeを起動したら、アドレスバーにURLを入力</h4>
+          <p>画面上部の細長い入力欄がアドレスバーです。ここにURLを入力してEnterを押すと、そのサービスが開きます。</p>
+          <div class="url-box" style="margin-top:8px;"><span class="url-icon">🔗</span>gmail.com　← このように入力してEnter</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">Googleアカウントへのログイン</h3>
+
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>accounts.google.com にアクセス（またはGmailなどを開く）</h4>
+          <p>ログインが必要なサービスを開くと、自動的にログイン画面が表示されます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>メールアドレスを入力して「次へ」</h4>
+          <p>CONOCから付与されたGoogleアカウントのメールアドレス（@gmail.com または @会社ドメイン）を入力します。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>パスワードを入力して「次へ」</h4>
+          <p>パスワードは大文字・小文字・数字を区別しますのでご注意ください。「パスワードを表示する」の目のアイコンで確認しながら入力できます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>ログイン完了</h4>
+          <p>右上にアカウントのアイコンが表示されればログイン成功です。次回から自動的にログイン状態が保持されます。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warn fade">
+      <span class="ci">⚠️</span>
+      <div>
+        <b>パスワードを忘れてしまったら</b>
+        ログイン画面の「パスワードをお忘れですか？」をクリックするとリセット手続きができます。登録した電話番号やメールアドレスに確認コードが届きます。それでも解決しない場合はCONOCサポートへご連絡ください。
+      </div>
+    </div>
+
+    <h3 class="subsection fade">Googleアカウントの切り替え・ログアウト</h3>
+
+    <div class="grid-2 fade">
+      <div class="card">
+        <div style="font-size:22px; margin-bottom:8px;">👤</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px;">アカウントの確認</div>
+        <p style="font-size:13px; color:var(--text-sub); line-height:1.8;">ブラウザ右上のアイコン（またはイニシャル文字）をクリックすると、現在ログイン中のアカウントが確認できます。</p>
+      </div>
+      <div class="card">
+        <div style="font-size:22px; margin-bottom:8px;">🚪</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px;">ログアウト方法</div>
+        <p style="font-size:13px; color:var(--text-sub); line-height:1.8;">右上のアイコン → 「Googleアカウントを管理」→「ログアウト」をクリックします。共用パソコンでは必ず行いましょう。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Gmail ── -->
+  <section class="section" id="gmail">
+    <div class="section-head fade">
+      <div class="section-icon red">✉️</div>
+      <div>
+        <div class="section-title">Gmail（メール）</div>
+        <div class="section-desc">Googleのメールサービス。ブラウザから使えます</div>
+      </div>
+    </div>
+
+    <div class="browser fade">
+      <div class="browser-bar">
+        <div class="browser-dots"><div class="bd bd-r"></div><div class="bd bd-y"></div><div class="bd bd-g"></div></div>
+        <div class="browser-url">mail.google.com</div>
+      </div>
+      <div class="browser-body">
+        <div class="gmail-mock">
+          <div class="gmail-side">
+            <div class="gmail-compose">✏️ 新規作成</div>
+            <div class="gmail-nav-item active">📥 受信トレイ <span class="gmail-nav-badge">3</span></div>
+            <div class="gmail-nav-item">⭐ スター付き</div>
+            <div class="gmail-nav-item">📤 送信済み</div>
+            <div class="gmail-nav-item">📋 下書き</div>
+            <div class="gmail-nav-item" style="margin-top:8px; color:#888; font-size:12px;">▼ もっと見る</div>
+          </div>
+          <div class="gmail-main">
+            <div class="gmail-toolbar-mock">
+              <span>□</span><span>↺</span><span style="margin-left:auto; font-size:12px; color:#888;">1〜20件（全38件）</span>
+            </div>
+            <div class="gmail-row unread">
+              <span class="star">☆</span>
+              <span class="gmail-sender">CONOCサポート</span>
+              <span class="gmail-subject">【重要】システムのご案内 — 今月より新しいシステムをご利用いただけます</span>
+              <span class="gmail-att">📎</span>
+              <span class="gmail-date">4月14日</span>
+            </div>
+            <div class="gmail-row unread">
+              <span class="star">☆</span>
+              <span class="gmail-sender">山田 太郎</span>
+              <span class="gmail-subject">来週の打ち合わせについて — ご確認よろしくお願いいたします</span>
+              <span class="gmail-att"></span>
+              <span class="gmail-date">4月13日</span>
+            </div>
+            <div class="gmail-row read">
+              <span class="star" style="color:#ccc">☆</span>
+              <span class="gmail-sender">Googleチーム</span>
+              <span class="gmail-subject">Googleアカウントのセキュリティ通知</span>
+              <span class="gmail-att"></span>
+              <span class="gmail-date">4月10日</span>
+            </div>
+            <div class="gmail-row read">
+              <span class="star" style="color:#f4b400">★</span>
+              <span class="gmail-sender">営業部 鈴木</span>
+              <span class="gmail-subject">見積書をお送りします — ご確認のほど、よろしくお願いいたします</span>
+              <span class="gmail-att">📎</span>
+              <span class="gmail-date">4月8日</span>
+            </div>
+            <div class="gmail-row read">
+              <span class="star" style="color:#ccc">☆</span>
+              <span class="gmail-sender">佐藤 花子</span>
+              <span class="gmail-subject">Re: 先日はありがとうございました</span>
+              <span class="gmail-att"></span>
+              <span class="gmail-date">4月5日</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">Gmailの開き方</h3>
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>ブラウザ（ChromeやEdge）を開く</h4>
+          <p>パソコンのデスクトップやタスクバーにあるブラウザのアイコンをクリックします。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>アドレスバーに「mail.google.com」と入力してEnterキーを押す</h4>
+          <div class="url-box"><span class="url-icon">🔗</span>mail.google.com</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Googleアカウントでログインする</h4>
+          <p>メールアドレスとパスワードを入力します。初回のみ必要です。「ログインしたままにする」にチェックを入れると次回から自動でログインできます。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">メールを送る</h3>
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>左上の「✏️ 新規作成」をクリック</h4>
+          <p>画面左側の青いボタンです。クリックすると作成ウィンドウが開きます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>「To」に相手のメールアドレスを入力</h4>
+          <p>送り先のメールアドレスを入力してEnterキーを押します。複数の相手に送る場合は繰り返し入力します。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>件名と本文を入力して「送信」をクリック</h4>
+          <p>件名はメールのタイトルです。わかりやすい件名をつけましょう。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout tip fade">
+      <span class="ci">📎</span>
+      <div>
+        <b>ファイルを添付したい場合</b>
+        作成ウィンドウ下部の「📎」アイコンをクリックして、パソコンのファイルを選択できます。ただしGoogle Driveのリンク共有のほうが便利な場合が多いです（Drive の章で説明します）。
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Google Drive ── -->
+  <section class="section" id="drive">
+    <div class="section-head fade">
+      <div class="section-icon yellow">📁</div>
+      <div>
+        <div class="section-title">Google Drive</div>
+        <div class="section-desc">インターネット上のファイル保管場所。URLで共有できます</div>
+      </div>
+    </div>
+
+    <div class="browser fade">
+      <div class="browser-bar">
+        <div class="browser-dots"><div class="bd bd-r"></div><div class="bd bd-y"></div><div class="bd bd-g"></div></div>
+        <div class="browser-url">drive.google.com</div>
+      </div>
+      <div class="browser-body">
+        <div class="drive-mock">
+          <div class="drive-toolbar">
+            <div class="drive-btn">＋ 新規</div>
+            <span style="font-size:13px; color:var(--text-sub);">マイドライブ &gt;</span>
+            <span style="margin-left:auto; font-size:13px; color:var(--text-sub);">🔍 検索</span>
+          </div>
+          <div style="font-size:13px; font-weight:600; color:var(--text-sub); margin-bottom:10px;">最近使用したアイテム</div>
+          <div class="drive-grid">
+            <div class="drive-file">
+              <div class="drive-file-thumb" style="background:#e8f5e9;">📊</div>
+              <div class="drive-file-info"><div class="drive-file-name">受発注管理表</div><div class="drive-file-date">今日</div></div>
+            </div>
+            <div class="drive-file">
+              <div class="drive-file-thumb" style="background:#e3f2fd;">📄</div>
+              <div class="drive-file-info"><div class="drive-file-name">作業マニュアル</div><div class="drive-file-date">昨日</div></div>
+            </div>
+            <div class="drive-file">
+              <div class="drive-file-thumb" style="background:#fff3e0;">📁</div>
+              <div class="drive-file-info"><div class="drive-file-name">2024年度資料</div><div class="drive-file-date">4月10日</div></div>
+            </div>
+            <div class="drive-file">
+              <div class="drive-file-thumb" style="background:#fce4ec;">🖼️</div>
+              <div class="drive-file-info"><div class="drive-file-name">写真_現場記録</div><div class="drive-file-date">4月8日</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">Google Driveの開き方</h3>
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>ブラウザで「drive.google.com」を開く</h4>
+          <div class="url-box"><span class="url-icon">🔗</span>drive.google.com</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Googleアカウントでログイン済みであればそのまま使える</h4>
+          <p>自分のファイルが一覧表示されます。ログインしていない場合はアカウント情報を入力してください。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">URLでファイルを開く（最重要）</h3>
+
+    <div class="callout info fade">
+      <span class="ci">🔑</span>
+      <div>
+        <b>URLでの共有がGoogle Driveの最大のメリット</b>
+        ファイルをメールに添付する代わりに、そのファイルのURLを送るだけで相手が開けます。ファイルが重くても問題なく、常に最新版を見てもらえます。
+      </div>
+    </div>
+
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>担当者からURLをメールなどで受け取る</h4>
+          <p>CONOCから送られてくるURLは「https://docs.google.com/...」や「https://drive.google.com/...」から始まります。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>URLをクリックする（またはブラウザに貼り付けてEnter）</h4>
+          <p>メールに書かれたURLは青いリンクになっているので、そのままクリックするだけで開けます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>ファイルが開く</h4>
+          <p>スプレッドシートや書類がブラウザ上に表示されます。ダウンロード不要でそのまま見られます。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">ファイルをアップロードする</h3>
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>「＋ 新規」ボタンをクリック</h4>
+          <p>画面左上の青いボタンです。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>「ファイルのアップロード」を選択</h4>
+          <p>メニューの中から「ファイルのアップロード」をクリックします。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>アップロードしたいファイルを選んでOKをクリック</h4>
+          <p>ファイルが自動でDriveに保存されます。ドラッグ＆ドロップでも追加できます。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout tip fade">
+      <span class="ci">💡</span>
+      <div>
+        <b>共有されたファイルは「共有アイテム」から確認できます</b>
+        画面左側のメニューに「共有アイテム」という項目があります。CONOCから共有されたファイルはここに表示されます。
+      </div>
+    </div>
+  </section>
+
+  <!-- ── スプレッドシート ── -->
+  <section class="section" id="sheets">
+    <div class="section-head fade">
+      <div class="section-icon green">📊</div>
+      <div>
+        <div class="section-title">Google スプレッドシート</div>
+        <div class="section-desc">Excelに似たクラウド版の表計算ソフト。自動で保存されます</div>
+      </div>
+    </div>
+
+    <div class="callout info fade">
+      <span class="ci">ℹ️</span>
+      <div>
+        <b>スプレッドシートとExcelの違い</b>
+        操作方法はExcelとほぼ同じです。最大の違いは<strong>インターネット上で動く</strong>こと。ダウンロード・インストール不要で、URLを開くだけで使えます。
+      </div>
+    </div>
+
+    <div class="browser fade">
+      <div class="browser-bar">
+        <div class="browser-dots"><div class="bd bd-r"></div><div class="bd bd-y"></div><div class="bd bd-g"></div></div>
+        <div class="browser-url">docs.google.com/spreadsheets/d/〇〇〇〇/edit</div>
+      </div>
+      <div class="browser-body">
+        <div style="padding: 6px 16px; background:white; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px;">
+          <span style="font-size:24px;">📊</span>
+          <span style="font-size:15px; font-weight:500;">受発注管理表</span>
+          <span style="font-size:12px; color:var(--text-sub); margin-left:8px;">📁 マイドライブ</span>
+          <span class="autosave-badge" style="margin-left:auto;">✅ 変更内容はすべて保存されました</span>
+        </div>
+        <div class="sheets-mock">
+          <div class="sheets-menu">
+            <span>ファイル</span><span>編集</span><span>表示</span><span>挿入</span><span>書式</span><span>データ</span><span>ツール</span>
+          </div>
+          <div class="sheets-toolbar">
+            <input class="sheets-name-box" value="B3" readonly>
+            <span style="padding:4px; color:#888;">fx</span>
+            <input class="sheets-formula" value="=SUM(D3:D20)" readonly>
+          </div>
+          <div class="sheets-grid">
+            <table>
+              <tr>
+                <th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th>
+              </tr>
+              <tr>
+                <td class="row-head">1</td>
+                <td class="header-cell">日付</td>
+                <td class="header-cell">品番</td>
+                <td class="header-cell">品名</td>
+                <td class="header-cell">数量</td>
+                <td class="header-cell">単価</td>
+                <td class="header-cell">金額</td>
+              </tr>
+              <tr>
+                <td class="row-head">2</td>
+                <td>2024/04/01</td>
+                <td class="selected">A-001</td>
+                <td>部品A</td>
+                <td>50</td>
+                <td>¥1,200</td>
+                <td>¥60,000</td>
+              </tr>
+              <tr>
+                <td class="row-head">3</td>
+                <td>2024/04/02</td>
+                <td>B-002</td>
+                <td>部品B</td>
+                <td>30</td>
+                <td>¥2,500</td>
+                <td>¥75,000</td>
+              </tr>
+              <tr>
+                <td class="row-head">4</td>
+                <td>2024/04/03</td>
+                <td>C-003</td>
+                <td>部品C</td>
+                <td>100</td>
+                <td>¥800</td>
+                <td>¥80,000</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">スプレッドシートの開き方</h3>
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>CONOCから送られてきたURLをクリック</h4>
+          <p>「https://docs.google.com/spreadsheets/...」から始まるURLです。クリックするだけで開きます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Googleアカウントでログインしている状態で開く</h4>
+          <p>ログインしていない場合はログイン画面が表示されます。アカウントとパスワードを入力してください。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">自動保存について（重要）</h3>
+
+    <div class="card fade" style="border-left: 4px solid var(--green);">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+        <span style="font-size:28px;">💾</span>
+        <div style="font-size:16px; font-weight:700;">Ctrl+S（保存）は不要です</div>
+      </div>
+      <p style="font-size:14px; line-height:1.8;">Google スプレッドシートは<strong>入力のたびに自動で保存</strong>されます。Excelのように「保存し忘れた！」という心配は不要です。</p>
+      <div class="autosave-badge" style="margin-top:12px;">✅ 変更内容はすべて保存されました</div>
+      <p style="font-size:12.5px; color:var(--text-sub); margin-top:8px;">画面上部にこのメッセージが表示されていれば、保存済みです。</p>
+    </div>
+
+    <div class="callout warn fade">
+      <span class="ci">⚠️</span>
+      <div>
+        <b>誤って編集してしまった場合</b>
+        Ctrl+Z（Macの場合 ⌘+Z）で「元に戻す」が使えます。何度でも操作を戻せます。また「ファイル → 変更履歴 → 変更履歴を表示」から過去の状態に戻すこともできます。
+      </div>
+    </div>
+
+    <h3 class="subsection fade">基本的な操作</h3>
+    <div class="grid-2 fade">
+      <div class="card">
+        <div style="font-size:22px; margin-bottom:8px;">📝</div>
+        <div style="font-weight:700; margin-bottom:6px; font-size:14px;">データを入力する</div>
+        <p style="font-size:13px; color:var(--text-sub);">セル（マス目）をクリックして、そのままキーボードで入力します。Enterキーで確定し、次のセルに移動します。</p>
+      </div>
+      <div class="card">
+        <div style="font-size:22px; margin-bottom:8px;">🔍</div>
+        <div style="font-weight:700; margin-bottom:6px; font-size:14px;">データを検索する</div>
+        <p style="font-size:13px; color:var(--text-sub);">Ctrl+F（Macは⌘+F）で検索バーが開きます。キーワードを入力すると該当セルが強調表示されます。</p>
+      </div>
+      <div class="card">
+        <div style="font-size:22px; margin-bottom:8px;">🖨️</div>
+        <div style="font-weight:700; margin-bottom:6px; font-size:14px;">印刷する</div>
+        <p style="font-size:13px; color:var(--text-sub);">「ファイル」メニュー → 「印刷」（またはCtrl+P）から印刷できます。印刷範囲や用紙サイズを設定できます。</p>
+      </div>
+      <div class="card">
+        <div style="font-size:22px; margin-bottom:8px;">⬇️</div>
+        <div style="font-weight:700; margin-bottom:6px; font-size:14px;">Excelファイルとして保存</div>
+        <p style="font-size:13px; color:var(--text-sub);">「ファイル」→「ダウンロード」→「Microsoft Excel形式（.xlsx）」でExcelファイルとして保存できます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Google Meet ── -->
+  <section class="section" id="meet">
+    <div class="section-head fade">
+      <div class="section-icon teal">🎥</div>
+      <div>
+        <div class="section-title">Google Meet</div>
+        <div class="section-desc">URLをクリックするだけで参加できるビデオ会議サービス</div>
+      </div>
+    </div>
+
+    <div class="browser fade">
+      <div class="browser-bar">
+        <div class="browser-dots"><div class="bd bd-r"></div><div class="bd bd-y"></div><div class="bd bd-g"></div></div>
+        <div class="browser-url">meet.google.com/xxx-yyyy-zzz</div>
+      </div>
+      <div class="browser-body">
+        <div class="meet-join">
+          <div class="meet-preview">
+            👤
+            <div class="meet-preview-name">カメラのプレビュー</div>
+            <div class="meet-controls">
+              <div class="meet-ctrl on">🎤</div>
+              <div class="meet-ctrl on">📷</div>
+            </div>
+          </div>
+          <div class="meet-info">
+            <h3>TNK定例ミーティング</h3>
+            <p>カメラとマイクを確認してから参加しましょう</p>
+            <div class="meet-join-btn">今すぐ参加</div>
+            <div style="text-align:center; color:#9aa0a6; font-size:13px; cursor:pointer;">その他のオプション</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">会議に参加する方法</h3>
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>担当者からMeetのURLを受け取る</h4>
+          <p>「https://meet.google.com/xxx-yyy-zzz」のような形式のURLがメールやカレンダーに届きます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>URLをクリックする</h4>
+          <p>ブラウザが開き、カメラ・マイクの確認画面（上の画面）が表示されます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>カメラ・マイクの許可を求められたら「許可する」をクリック</h4>
+          <p>ブラウザの上部に「カメラとマイクへのアクセスを許可しますか？」と表示されます。「許可する」をクリックしてください。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>「今すぐ参加」ボタンをクリック</h4>
+          <p>会議に接続されます。相手の顔や声が聞こえれば成功です。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">会議中の基本操作</h3>
+    <div class="grid-3 fade">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:36px; margin-bottom:10px;">🎤</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">マイクのオン／オフ</div>
+        <div style="font-size:12.5px; color:var(--text-sub);">画面下部の🎤ボタンをクリック。赤くなればオフ（ミュート）です。</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:36px; margin-bottom:10px;">📷</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">カメラのオン／オフ</div>
+        <div style="font-size:12.5px; color:var(--text-sub);">画面下部の📷ボタンをクリック。赤くなればオフです。</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:36px; margin-bottom:10px;">📞</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">会議を終了する</div>
+        <div style="font-size:12.5px; color:var(--text-sub);">赤い電話ボタンをクリックすると退出します。</div>
+      </div>
+    </div>
+
+    <div class="callout tip fade">
+      <span class="ci">💡</span>
+      <div>
+        <b>声が聞こえない・声が届かないときは</b>
+        まずマイクが赤くなっていないか（ミュートになっていないか）確認しましょう。それでも改善しない場合、パソコンのスピーカー・マイクの音量設定を確認してください。
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Google Chat ── -->
+  <section class="section" id="chat">
+    <div class="section-head fade">
+      <div class="section-icon blue">💬</div>
+      <div>
+        <div class="section-title">Google Chat</div>
+        <div class="section-desc">チームでメッセージをやりとりするチャットサービス</div>
+      </div>
+    </div>
+
+    <div class="callout info fade">
+      <span class="ci">💡</span>
+      <div>
+        <b>Google ChatはLINEやメールの「いいとこどり」</b>
+        メールより手軽にやりとりできて、グループでの会話や資料の共有にも使えます。CONOCとのご連絡にもご活用いただけます。
+      </div>
+    </div>
+
+    <div class="browser fade">
+      <div class="browser-bar">
+        <div class="browser-dots"><div class="bd bd-r"></div><div class="bd bd-y"></div><div class="bd bd-g"></div></div>
+        <div class="browser-url">chat.google.com</div>
+      </div>
+      <div class="browser-body">
+        <!-- Chat mockup -->
+        <div style="display:flex; height:320px; font-size:13px;">
+          <!-- サイドバー -->
+          <div style="width:220px; background:#f6f8fc; border-right:1px solid var(--border); padding:8px; flex-shrink:0;">
+            <div style="padding:8px; font-size:12px; color:#444; font-weight:700; margin-bottom:4px;">チャット</div>
+            <div style="display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; background:#d3e3fd; font-weight:700; cursor:pointer;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">CO</div>
+              <div>
+                <div style="font-size:13px;">CONOCサポート</div>
+                <div style="font-size:11px;color:#666;">ありがとうございます！</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer; margin-top:2px;">
+              <div style="width:28px;height:28px;border-radius:50%;background:#34a853;color:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">山</div>
+              <div>
+                <div style="font-size:13px;">山田 太郎</div>
+                <div style="font-size:11px;color:#666;">確認しました</div>
+              </div>
+            </div>
+            <div style="padding:8px; font-size:12px; color:#444; font-weight:700; margin:8px 0 4px;">スペース</div>
+            <div style="display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer;">
+              <span style="font-size:18px;">#</span>
+              <span style="font-size:13px;">TNK社内連絡</span>
+            </div>
+          </div>
+          <!-- メインエリア -->
+          <div style="flex:1; display:flex; flex-direction:column;">
+            <div style="padding:12px 16px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px;">
+              <div style="width:32px;height:32px;border-radius:50%;background:#1d4ed8;color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">CO</div>
+              <div style="font-weight:700; font-size:14px;">CONOCサポート</div>
+            </div>
+            <div style="flex:1; padding:16px; overflow:auto; display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; gap:8px; align-items:flex-start;">
+                <div style="width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">CO</div>
+                <div>
+                  <div style="font-size:11px;color:#888;margin-bottom:3px;">CONOCサポート　10:30</div>
+                  <div style="background:#f1f3f4; border-radius:0 12px 12px 12px; padding:10px 14px; font-size:13px; max-width:280px;">システムのご利用状況はいかがでしょうか？ご不明な点があればお気軽にどうぞ！</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:flex-start; flex-direction:row-reverse;">
+                <div style="width:28px;height:28px;border-radius:50%;background:#f97316;color:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">TNK</div>
+                <div style="text-align:right;">
+                  <div style="font-size:11px;color:#888;margin-bottom:3px;">10:35</div>
+                  <div style="background:#1d4ed8; color:white; border-radius:12px 0 12px 12px; padding:10px 14px; font-size:13px; max-width:280px;">ありがとうございます！スプレッドシートの入力が問題なくできています。</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:flex-start;">
+                <div style="width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">CO</div>
+                <div>
+                  <div style="font-size:11px;color:#888;margin-bottom:3px;">CONOCサポート　10:36</div>
+                  <div style="background:#f1f3f4; border-radius:0 12px 12px 12px; padding:10px 14px; font-size:13px; max-width:280px;">ありがとうございます！引き続きよろしくお願いいたします 😊</div>
+                </div>
+              </div>
+            </div>
+            <div style="padding:10px 16px; border-top:1px solid var(--border); display:flex; align-items:center; gap:8px;">
+              <div style="flex:1; border:1px solid var(--border); border-radius:24px; padding:8px 16px; font-size:13px; color:#aaa;">メッセージを入力...</div>
+              <span style="font-size:20px; cursor:pointer;">📎</span>
+              <span style="font-size:20px; cursor:pointer; color:#1d4ed8;">➤</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">Google Chatの開き方</h3>
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>ブラウザで「chat.google.com」を開く</h4>
+          <div class="url-box"><span class="url-icon">🔗</span>chat.google.com</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Googleアカウントでログインするとチャット画面が開く</h4>
+          <p>左側に連絡先やスペース（グループ）の一覧が表示されます。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">メッセージを送る</h3>
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>左側の一覧から話しかけたい相手・グループを選ぶ</h4>
+          <p>CONOCサポートとのやりとりはあらかじめ設定済みです。一覧から「CONOCサポート」を選んでください。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>下部の入力欄にメッセージを入力</h4>
+          <p>「メッセージを入力...」と書かれた欄をクリックして文字を入力します。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Enterキー または ➤ ボタンで送信</h4>
+          <p>Enterキーを押すとすぐに送信されます。改行したい場合はShift+Enterを押してください。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">メールとの使い分け</h3>
+    <div class="grid-2 fade">
+      <div class="card" style="border-top:3px solid var(--primary);">
+        <div style="font-weight:700; font-size:15px; margin-bottom:10px; color:var(--primary);">💬 Google Chat が向いているとき</div>
+        <ul style="font-size:13px; color:var(--text-sub); line-height:2; padding-left:16px;">
+          <li>ちょっとした確認・質問</li>
+          <li>「了解しました」などの短い返信</li>
+          <li>急ぎの連絡</li>
+          <li>ファイルやリンクをさっと共有したいとき</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:3px solid var(--green);">
+        <div style="font-weight:700; font-size:15px; margin-bottom:10px; color:#065f46;">✉️ Gmail が向いているとき</div>
+        <ul style="font-size:13px; color:var(--text-sub); line-height:2; padding-left:16px;">
+          <li>正式な依頼・報告</li>
+          <li>記録として残したい内容</li>
+          <li>社外の方へのご連絡</li>
+          <li>添付ファイルを送る場合</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout tip fade">
+      <span class="ci">📱</span>
+      <div>
+        <b>スマートフォンからも使えます</b>
+        「Google Chat」アプリをApp Store / Google Playからインストールすると、外出先でもメッセージの確認・送信ができます。通知もリアルタイムで受け取れます。
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Google カレンダー ── -->
+  <section class="section" id="calendar">
+    <div class="section-head fade">
+      <div class="section-icon purple">📅</div>
+      <div>
+        <div class="section-title">Google カレンダー</div>
+        <div class="section-desc">予定管理とMeet会議への参加に使います</div>
+      </div>
+    </div>
+
+    <div class="browser fade">
+      <div class="browser-bar">
+        <div class="browser-dots"><div class="bd bd-r"></div><div class="bd bd-y"></div><div class="bd bd-g"></div></div>
+        <div class="browser-url">calendar.google.com</div>
+      </div>
+      <div class="browser-body">
+        <div class="cal-mock">
+          <div class="cal-header">
+            <div style="font-size:22px; color:#5f6368;">📅</div>
+            <div class="cal-title">2026年4月</div>
+            <button class="cal-nav-btn">‹</button>
+            <button class="cal-nav-btn">›</button>
+            <button class="cal-today-btn">今日</button>
+            <div style="margin-left:auto; font-size:13px; color:#3c4043;">週 ▾</div>
+          </div>
+          <div style="display:flex; overflow:hidden;">
+            <div style="width:50px; flex-shrink:0;">
+              <div style="height:44px; border-bottom:1px solid var(--border);"></div>
+              <div class="cal-time-slot">9:00</div>
+              <div class="cal-time-slot">10:00</div>
+              <div class="cal-time-slot">11:00</div>
+              <div class="cal-time-slot">12:00</div>
+              <div class="cal-time-slot">13:00</div>
+            </div>
+            <div style="flex:1; display:grid; grid-template-columns: repeat(5, 1fr);">
+              <div class="cal-day-head">
+                <div class="cal-day-name">月</div>
+                <div class="cal-day-num">14</div>
+              </div>
+              <div class="cal-day-head">
+                <div class="cal-day-name">火</div>
+                <div class="cal-day-num">15</div>
+              </div>
+              <div class="cal-day-head">
+                <div class="cal-day-name">水</div>
+                <div class="cal-day-num today">16</div>
+              </div>
+              <div class="cal-day-head">
+                <div class="cal-day-name">木</div>
+                <div class="cal-day-num">17</div>
+              </div>
+              <div class="cal-day-head">
+                <div class="cal-day-name">金</div>
+                <div class="cal-day-num">18</div>
+              </div>
+              <!-- row 1 -->
+              <div class="cal-slot"></div>
+              <div class="cal-slot"><div class="cal-event blue" style="top:4px; height:32px;">CONOC打ち合わせ</div></div>
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <!-- row 2 -->
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <div class="cal-slot"><div class="cal-event green" style="top:4px; height:32px;">社内定例</div></div>
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <!-- row 3 -->
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <div class="cal-slot"><div class="cal-event orange" style="top:4px; height:32px;">システム説明会</div></div>
+              <!-- row 4 (lunch) -->
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <!-- row 5 -->
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <div class="cal-slot"></div>
+              <div class="cal-slot"><div class="cal-event blue" style="top:4px; height:32px;">CONOC定例</div></div>
+              <div class="cal-slot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">Google カレンダーの開き方</h3>
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>ブラウザで「calendar.google.com」を開く</h4>
+          <div class="url-box"><span class="url-icon">🔗</span>calendar.google.com</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Googleアカウントでログインすると予定が表示される</h4>
+          <p>CONOCが共有した予定や、自分が登録した予定が一覧で確認できます。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">カレンダーからMeetに参加する</h3>
+    <div class="steps fade">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>カレンダーで予定をクリック</h4>
+          <p>会議の予定をクリックすると、詳細ポップアップが表示されます。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>「Google Meetで参加」ボタンをクリック</h4>
+          <p>緑色のボタンが表示されます。クリックするとMeetが開きます。URLを探す必要はありません。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout tip fade">
+      <span class="ci">📱</span>
+      <div>
+        <b>スマートフォンからも参加できます</b>
+        「Google カレンダー」アプリをスマートフォンにインストールすると、外出先からでも予定確認・会議参加ができます。App Store / Google Play から無料でダウンロードできます。
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- ── CONOCシステム 操作ガイド ── -->
+  <!-- ══════════════════════════════════════ -->
+
+  <!-- 区切りヘッダー -->
+  <div style="background:linear-gradient(135deg,#0a1628,#1e3a8a); color:white; padding:40px 80px;">
+    <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#60a5fa; font-weight:700; margin-bottom:10px;">CONOC System</div>
+    <div style="font-size:26px; font-weight:900; margin-bottom:8px;">CONOCシステム 操作ガイド</div>
+    <div style="font-size:14px; color:#94a3b8;">株式会社TNK様専用システムの操作手順です。Googleツールガイドと合わせてご確認ください。</div>
+  </div>
+
+  <!-- ── 使う前に ── -->
+  <section class="section" id="sys-intro">
+    <div class="section-head fade">
+      <div class="section-icon red">⚠️</div>
+      <div>
+        <div class="section-title">使う前に必ずお読みください</div>
+        <div class="section-desc">初回起動時に必要な設定・すべての操作に共通する重要ルール</div>
+      </div>
+    </div>
+
+    <div class="callout danger fade">
+      <span class="ci">🚨</span>
+      <div>
+        <b>この3つは必ず最初に確認してください</b>
+        設定が完了していないとシステムが正常に動作しません。初めて使う方は必ずこのページを読んでから操作を開始してください。
+      </div>
+    </div>
+
+    <!-- 重要ルール1 -->
+    <div class="card fade" style="border-left:5px solid #ef4444; margin-bottom:20px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <div style="background:#fee2e2; color:#991b1b; border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:16px; flex-shrink:0;">1</div>
+        <div style="font-size:16px; font-weight:800;">アクセスの許可（初回のみ・各ファイル共通）</div>
+      </div>
+      <p style="font-size:14px; line-height:1.9; margin-bottom:12px;">
+        CONOCシステムは、別のスプレッドシート（データベース）から情報を自動で引っ張ってくる仕組みになっています。<br>
+        <strong>初めてファイルを開いたとき</strong>、セルに <code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:13px;">REF!</code> や「アクセスを許可」という表示が出ます。
+      </p>
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num" style="background:#ef4444;">1</div>
+          <div class="step-body">
+            <h4>「REF!」または「アクセスを許可」が表示されているセルをクリック</h4>
+            <p>該当セルを選択すると、許可ボタンが表示されます。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:#ef4444;">2</div>
+          <div class="step-body">
+            <h4>「アクセスを許可」をクリック → 表示されるチェックボックスを<strong>すべて</strong>にチェック</h4>
+            <p>一部だけ許可すると正常に動作しない場合があります。必ずすべてにチェックを入れてください。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:#ef4444;">3</div>
+          <div class="step-body">
+            <h4>「許可する」をクリック</h4>
+            <p>しばらくするとデータが表示されます。この操作は同じファイルでは2回目以降不要です。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-img-wrap" style="margin-top:16px;">
+        <img src="images/slide_06_crop.png" alt="DBシート - アクセスを許可ポップアップ">
+        <div class="slide-caption">▲ 「REF!」が表示されたセルをクリックすると「アクセスを許可」ボタンが現れます</div>
+      </div>
+      <div class="callout warn" style="margin-top:14px; margin-bottom:0;">
+        <span class="ci">⚠️</span>
+        <div>各ファイル（顧客登録・業者登録・案件登録など）を<strong>初めて開くたびに</strong>この操作が必要です。2回目以降は不要です。</div>
+      </div>
+    </div>
+
+    <!-- 重要ルール2 -->
+    <div class="card fade" style="border-left:5px solid #f59e0b; margin-bottom:20px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <div style="background:#fef3c7; color:#92400e; border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:16px; flex-shrink:0;">2</div>
+        <div style="font-size:16px; font-weight:800;">GAS（自動処理）の承認</div>
+      </div>
+      <p style="font-size:14px; line-height:1.9; margin-bottom:12px;">
+        CONOCシステムでは、ボタン操作のたびに裏側で自動処理（GAS）が動いています。<strong>ページや操作の種類ごとに</strong>Googleから承認を求める画面が表示されることがあります。<br>
+        表示されたらその都度、以下の手順で承認してください。<span style="color:#065f46; font-weight:600;">慣れれば10秒もかかりません。</span>
+      </p>
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num" style="background:#f59e0b;">1</div>
+          <div class="step-body">
+            <h4>「承認が必要です」という画面が表示されたら「続行」をクリック</h4>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:#f59e0b;">2</div>
+          <div class="step-body">
+            <h4>Googleアカウントを選択する</h4>
+            <p>ログイン中のアカウントをクリックしてください。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:#f59e0b;">3</div>
+          <div class="step-body">
+            <h4>「詳細」→「〇〇に移動」→「許可」をクリック</h4>
+            <p>「このアプリはGoogleで確認されていません」と表示されますが、CONOCが作成した安全なシステムです。「詳細」をクリックして許可に進んでください。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-img-wrap" style="margin-top:16px;">
+        <img src="images/slide_11_crop.png" alt="認証画面詳細 - アカウント選択から続行まで">
+        <div class="slide-caption">▲ 認証画面の操作手順（①アカウント選択 → ②次へ → ③すべて選択 → ④続行）</div>
+      </div>
+      <div class="callout tip" style="margin-top:14px; margin-bottom:0;">
+        <span class="ci">💡</span>
+        <div>承認画面はページや操作の種類ごとに表示されます。<strong>表示されたら都度同じ手順で許可</strong>してください。一度許可した操作は次回から表示されなくなります。</div>
+      </div>
+    </div>
+
+    <!-- 重要ルール3 -->
+    <div class="card fade" style="border-left:5px solid #1d4ed8; margin-bottom:20px;">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+        <div style="background:#dbeafe; color:#1e3a8a; border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:16px; flex-shrink:0;">3</div>
+        <div style="font-size:16px; font-weight:800;">カスタムメニューの再読み込み（毎回必要）</div>
+      </div>
+      <p style="font-size:14px; line-height:1.9; margin-bottom:12px;">
+        CONOCシステムには、スプレッドシートのメニューバーに「カスタムメニュー」と呼ばれる専用メニューがあります。<br>
+        <strong>別のシートやページに移動したあと</strong>、このカスタムメニューの内容が最新に更新されないことがあります。
+      </p>
+      <div style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:14px 18px; margin-bottom:12px; font-size:13.5px; line-height:1.8;">
+        <strong>🔄 カスタムメニューを使う前に必ず行うこと</strong><br>
+        シートを移動したら → <kbd style="background:#e2e8f0; border-radius:4px; padding:2px 8px; font-size:12px;">F5キー</kbd>（またはブラウザの更新ボタン）でページを再読み込みする
+      </div>
+      <div class="callout warn" style="margin-bottom:0;">
+        <span class="ci">⚠️</span>
+        <div>再読み込みせずにカスタムメニューを使うと、<strong>古い内容が実行されたり、メニューが表示されない</strong>場合があります。シート移動のたびに再読み込みを習慣にしてください。</div>
+      </div>
+    </div>
+
+    <!-- 共通ルール -->
+    <h3 class="subsection fade">全シート共通の入力ルール</h3>
+    <div class="grid-2 fade">
+      <div class="card" style="border-top:3px solid #f59e0b;">
+        <div style="font-size:22px; margin-bottom:8px;">🟡</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px;">黄色背景のセル = データベースに保存される</div>
+        <p style="font-size:13px; color:var(--text-sub); line-height:1.8;">黄色い背景のセルに入力した内容は、保存ボタンを押すとデータベースに記録されます。重要な情報はこのセルに入力してください。</p>
+      </div>
+      <div class="card" style="border-top:3px solid #94a3b8;">
+        <div style="font-size:22px; margin-bottom:8px;">⬜</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px;">白背景のセル = そのシートのみ（保存されない）</div>
+        <p style="font-size:13px; color:var(--text-sub); line-height:1.8;">白背景のセルは入力できますが、データベースには保存されません。メモ的な使い方をするセルです。</p>
+      </div>
+    </div>
+    <div class="callout danger fade">
+      <span class="ci">🚫</span>
+      <div>
+        <b>IDが入っているセル・関数が入っているセルは削除・上書きしないでください</b>
+        各シートには、システムが内部処理に使っているIDや計算式が入ったセルがあります。これらを誤って削除・上書きするとシステムが正常に動作しなくなります。セルの内容がよくわからない場合は、触らずそのままにしてください。
+      </div>
+    </div>
+    <div class="callout warn fade">
+      <span class="ci">⚠️</span>
+      <div>
+        <b>誤入力があった場合は「入力し直し」＋「数式再設定」を行ってください</b>
+        CONOCシステムではバックグラウンドで自動処理（GAS）が常時動作しているため、「元に戻す（Ctrl+Z）」が正常に機能しません。誤入力があった場合は、<strong>①正しい内容を入力し直す → ②カスタムメニューから「数式再設定」を実行する</strong>という手順で対応してください。
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 顧客・業者・案件登録 ── -->
+  <section class="section" id="sys-master">
+    <div class="section-head fade">
+      <div class="section-icon blue">📋</div>
+      <div>
+        <div class="section-title">顧客・業者・案件登録</div>
+        <div class="section-desc">フォルダ：現場 / 顧客管理 ・ 業者管理 ・ 案件管理</div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">顧客登録</h3>
+    <div class="card fade">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">📁 現場 / 顧客管理 ＞ 顧客登録 ＞ シート「顧客登録」</div>
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>以下の項目を入力する</h4>
+            <p>顧客名 ／ 顧客名かな ／ 住所 ／ 電話番号 ／ FAX ／ 取引条件</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>「保存」ボタンを押す</h4>
+          </div>
+        </div>
+      </div>
+      <div class="callout info" style="margin-top:12px; margin-bottom:0;">
+        <span class="ci">ℹ️</span>
+        <div><b>初回のみ：</b>アクセスの許可が求められます。「すべてにチェックを入れて許可」してください（詳細は「使う前に」参照）</div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">業者登録</h3>
+    <div class="card fade">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">📁 現場 / 業者管理 ＞ 業者登録 ＞ シート「業者登録」</div>
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>以下の項目を入力する</h4>
+            <p>業者名 ／ 業者名かな ／ 住所 ／ 電話番号 ／ FAX ／ 取引条件</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>「保存」ボタンを押す</h4>
+          </div>
+        </div>
+      </div>
+      <div class="callout info" style="margin-top:12px; margin-bottom:0;">
+        <span class="ci">ℹ️</span>
+        <div><b>初回のみ：</b>アクセスの許可が求められます。「すべてにチェックを入れて許可」してください。</div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">案件登録</h3>
+    <div class="card fade">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">📁 現場 / 案件管理 ＞ 案件登録 ＞ シート「案件登録」</div>
+      <div class="slide-img-wrap">
+        <img src="images/slide_03_crop.png" alt="案件登録画面">
+        <div class="slide-caption">▲ 案件名・作成者名を入力して「登録」ボタンを押す。処理中は他の操作をしないでください</div>
+      </div>
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>案件名・作成者欄を入力する</h4>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>「登録」ボタンを押す</h4>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>しばらく待つ（自動処理中）</h4>
+            <p>「現場 / 現場管理」フォルダに、入力した案件名のフォルダが自動で作成されます。フォルダには「実行予算」シートと「業者明細」フォルダが含まれます。</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout info" style="margin-top:12px; margin-bottom:0;">
+        <span class="ci">ℹ️</span>
+        <div><b>初回のみ：</b>アクセスの許可が求められます。「すべてにチェックを入れて許可」してください。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 実行予算 ── -->
+  <section class="section" id="sys-budget">
+    <div class="section-head fade">
+      <div class="section-icon green">💹</div>
+      <div>
+        <div class="section-title">実行予算</div>
+        <div class="section-desc">フォルダ：現場 / 現場管理 / ｛案件名｝ ＞ 実行予算</div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">初期設定（案件作成後に最初に行うこと）</h3>
+    <div class="card fade" style="border-left:4px solid #f59e0b;">
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num" style="background:#f59e0b;">1</div>
+          <div class="step-body">
+            <h4>実行予算ファイルの「業者DB」シートを開く</h4>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:#f59e0b;">2</div>
+          <div class="step-body">
+            <h4>A1セルに「REF!」と表示されている場合 → そのセルをクリック</h4>
+            <p>「アクセスを許可」ボタンが表示されます。クリックして許可すると、登録済みの業者情報がここに表示されます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">案件編集（基本情報・発注者の入力）</h3>
+    <div class="card fade">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">📄 シート「案件管理画面」</div>
+      <div class="slide-img-wrap">
+        <img src="images/slide_07_crop.png" alt="案件管理画面 - 黄色セルへの入力">
+        <div class="slide-caption">▲ 黄色いセルに入力した項目がデータベースに登録されます</div>
+      </div>
+      <ul style="font-size:14px; line-height:2.2; padding-left:18px; color:var(--text);">
+        <li><strong>黄色背景のセル</strong>がデータベースに保存される入力項目です</li>
+        <li>発注者欄はプルダウンで選択 → 「発注者かな」は自動入力されます</li>
+        <li><strong>X2・X9セルのIDは削除しないでください</strong>（システム管理用）</li>
+        <li>実行予算の内訳は「実行予算（工事明細入力）」シートを参照して自動計算されますが、上書きも可能です</li>
+        <li>最終的に変更を反映するには、カスタムメニュー →「実行予算確定」を押す</li>
+      </ul>
+    </div>
+    <div class="callout warn fade">
+      <span class="ci">🔑</span>
+      <div>
+        <b>保存権限の設定（重要）</b>
+        「実行予算」シートを保存するユーザーは、案件フォルダ内の<strong>「実行予算保存権限」シートにGmailアドレスを登録</strong>する必要があります。登録がないと「実行予算を保存」がメニューに表示されません。
+      </div>
+    </div>
+
+    <h3 class="subsection fade">見積入力</h3>
+    <div class="card fade">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">📄 シート「実行予算（見積作成用）」</div>
+      <div class="callout info" style="margin-bottom:14px;">
+        <span class="ci">🔄</span>
+        <div><b>このシートを開いたら必ず再読み込み（F5）してからカスタムメニューを使ってください</b></div>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="images/slide_15_crop.png" alt="見積作成用 - リロードボタンの位置">
+        <div class="slide-caption">▲ ブラウザ左上の更新ボタン（赤枠）をクリックしてリロードします</div>
+      </div>
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>カスタムメニュー →「工事追加」を押す</h4>
+            <p>しばらく待つと、シートの下部に新しい行が作成されます。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>「あたらしい工事」と表示された部分に工事名を入力</h4>
+            <p>B列の「あたらしい工事」のひとつ下の行（白色背景・初回はD34セル付近）から工事詳細を入力していきます。B・C列、E〜I列を入力してください。入力すると背景色が変わります（未保存の状態）。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>カスタムメニュー →「工事明細入力に転記」を押す</h4>
+            <p>内容が確定されます。保存後に背景色がリセットされ、画面上部の総括書欄に工事名と受注金額が表示されます。</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout danger" style="margin-top:14px; margin-bottom:0;">
+        <span class="ci">🚫</span>
+        <div>D列の<strong>工事ID</strong>はシステムが管理するため、手入力で書き換えないでください。</div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">工事明細入力</h3>
+    <div class="card fade">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">📄 シート「実行予算（工事明細入力）」</div>
+      <div class="callout info" style="margin-bottom:14px;">
+        <span class="ci">🔄</span>
+        <div><b>このシートを開いたら必ず再読み込み（F5）してからカスタムメニューを使ってください</b></div>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="images/slide_22_crop.png" alt="工事明細入力 - 業者プルダウン">
+        <div class="slide-caption">▲ 「業者」列のプルダウンから業者を選択して割り振りを行います</div>
+      </div>
+      <ul style="font-size:14px; line-height:2.2; padding-left:18px; color:var(--text);">
+        <li>見積作成用シートから転記した内容が表示されています</li>
+        <li>R列の業者プルダウンで業者を選択 → Q列にIDが自動入力（削除しないでください）</li>
+        <li>業者名が表示されない場合 → 「業者DB」シートで再度アクセス許可を行ってください</li>
+        <li>カスタムメニュー →「実行予算を保存」で内容が確定されます</li>
+        <li>カスタムメニュー →「業者明細作成」を押すと、紐づいている業者分のファイルが自動生成されます（📁 業者明細フォルダ内）</li>
+      </ul>
+      <div class="slide-img-wrap" style="margin-top:16px;">
+        <img src="images/slide_23_crop.png" alt="実行予算確定 - カスタムメニューから実行予算を保存">
+        <div class="slide-caption">▲ リロード後、カスタムメニューから「実行予算を保存」をクリック。「数式再設定」も同メニューにあります</div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">業者明細</h3>
+    <div class="card fade">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">📁 現場 / 現場管理 / ｛案件名｝/ 業者明細 ＞ ｛業者名｝</div>
+      <div class="grid-2" style="margin:0;">
+        <div style="padding:12px; background:#f8fafc; border-radius:8px; border:1px solid var(--border);">
+          <div style="font-weight:700; font-size:13px; margin-bottom:6px;">📄 表紙・総括書・内訳明細書</div>
+          <p style="font-size:12.5px; color:var(--text-sub); line-height:1.7;">自動表示されます。計算式が入っているセルは自動入力のため、行・列を増減させないでください。</p>
+        </div>
+        <div style="padding:12px; background:#f8fafc; border-radius:8px; border:1px solid var(--border);">
+          <div style="font-weight:700; font-size:13px; margin-bottom:6px;">📄 注文書</div>
+          <p style="font-size:12.5px; color:var(--text-sub); line-height:1.7;">「端数調整」欄のみ入力します。業者との契約が確定した時点でカスタムメニューから保存してください。</p>
+        </div>
+      </div>
+      <div class="callout warn" style="margin-top:12px; margin-bottom:0;">
+        <span class="ci">⚠️</span>
+        <div>内訳明細書は「業者明細作成」を押した時点の情報です。その後に工事明細を変更しても自動更新されません。変更があった場合は再度「業者明細作成」を実行してください（既存の業者明細は一度削除されて作り直されます）。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 入出金管理・支払明細 ── -->
+  <section class="section" id="sys-payment">
+    <div class="section-head fade">
+      <div class="section-icon yellow">💰</div>
+      <div>
+        <div class="section-title">入出金管理・支払明細</div>
+        <div class="section-desc">フォルダ：現場 / 現場管理 / ｛案件名｝ ＞ 実行予算</div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">請求情報登録</h3>
+    <div class="card fade">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">📄 シート「実行予算（入出金管理）」</div>
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>「請求金（記入欄）」の表に以下を入力する（白背景のセルのみ）</h4>
+            <ul style="font-size:13px; color:var(--text-sub); line-height:2; margin-top:6px; padding-left:16px;">
+              <li><strong>請求日：</strong>日付のみ入力（例：15日なら「15」）</li>
+              <li><strong>請求金額：</strong>税抜の金額を入力</li>
+              <li><strong>安全協力費：</strong>自動計算されます。個別設定したい場合は手入力</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>カスタムメニュー →「請求情報を保存」を押す</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">支払情報登録（初期設定）</h3>
+    <div class="card fade">
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>「工事明細入力」シートで「工事追加」を実行すると支払情報の入力欄が作成される</h4>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>G23セルに支払開始日を入力（例：2025/4/1）</h4>
+            <p>年月のみ表示されるため日付は「1日」で構いません。入力すると右側に1ヶ月おきに1年分の日付が自動表示され、金額欄に「0」が自動入力されます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">支払情報登録（毎月の入力）</h3>
+    <div class="card fade">
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>業者名のプルダウンから支払先を選択</h4>
+            <p>業者IDが自動入力されます。その業者との契約がない場合は「契約がありません」と表示され、保存されません（業者明細から注文書・請書を先に保存してください）。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>個別予算・支払日・支払金額・材料費・人工・その他を入力</h4>
+            <p>支払日は日付のみ（例：15日なら「15」）。年月は23行目の日付を参照します。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>カスタムメニュー →「支払情報を保存」を押す</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">社内請求登録</h3>
+    <div class="card fade">
+      <ul style="font-size:14px; line-height:2.2; padding-left:18px; color:var(--text);">
+        <li>デフォルトで4行の入力欄があります</li>
+        <li>名称欄に名称を入力（保存はされないため任意）</li>
+        <li>各行に金額を入力</li>
+        <li>カスタムメニュー →「支払情報を保存」で保存</li>
+      </ul>
+    </div>
+
+    <h3 class="subsection fade">支払明細作成</h3>
+    <div class="card fade">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">📄 シート「実行予算（入出金管理）」→ 📁 現場 / 現場管理 / ｛案件名｝/ 支払明細</div>
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>カスタムメニュー →「支払明細書を作成」を押す</h4>
+            <p>現時点までの支払情報が支払明細書として出力されます。すでに存在する場合は内容が更新されます。</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout info" style="margin-top:12px; margin-bottom:0;">
+        <span class="ci">ℹ️</span>
+        <div>業者ごとにスプレッドシートが分かれ、さらに年月ごとにシートが分かれて作成されます。安全協力費の部分のみ手動編集可能で、編集すると自動保存されます。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 事務業務 ── -->
+  <section class="section" id="sys-office">
+    <div class="section-head fade">
+      <div class="section-icon purple">🏢</div>
+      <div>
+        <div class="section-title">事務業務（経費・各種帳票）</div>
+        <div class="section-desc">フォルダ：事務 / 経費 ・ 営業売上計画 ・ 売掛入金帳票 ・ 収支報告</div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">経費入力</h3>
+    <div class="card fade">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">📁 事務 / 経費 ＞ 経費入力 ＞ シート「案件情報」→「経費入力」</div>
+      <div class="callout info" style="margin-bottom:14px;">
+        <span class="ci">ℹ️</span>
+        <div><b>初回のみ：</b>「案件情報」シートでアクセスを許可してください。</div>
+      </div>
+      <ul style="font-size:14px; line-height:2.2; padding-left:18px; color:var(--text);">
+        <li><strong>案件先を選択した場合：</strong>その案件に紐づいた経費として登録されます</li>
+        <li><strong>案件先を選択しない場合：</strong>案件に紐づかない共通経費として登録されます</li>
+      </ul>
+    </div>
+
+    <h3 class="subsection fade">経費登録・一覧</h3>
+    <div class="card fade">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">📁 事務 / 経費 ＞ 経費登録/一覧 ＞ シート「経費登録」「経費一覧」</div>
+      <div class="callout info" style="margin-bottom:14px;">
+        <span class="ci">ℹ️</span>
+        <div><b>初回のみ：</b>「案件経費」または「共通経費」シートでアクセスを許可してください（どちらか一方で構いません）。</div>
+      </div>
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>経費入力シートの内容をコピーして、経費登録シートに貼り付ける</h4>
+            <p>右クリック →「特殊貼り付け」→「値のみ貼り付け」を使ってください。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>勘定項目・支払手段・支払日を入力する</h4>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>カスタムメニュー →「保存」を押す</h4>
+          </div>
+        </div>
+      </div>
+      <div class="callout tip" style="margin-top:12px; margin-bottom:0;">
+        <span class="ci">💡</span>
+        <div>「経費一覧」シートはフィルター機能は使えますが<strong>ソートは使えません</strong>。並び替えが必要な場合は、一覧をコピーして別シートに「値のみ貼り付け」してから並び替えを行ってください。</div>
+      </div>
+    </div>
+
+    <h3 class="subsection fade">各種帳票（営業計画表・月別売買データ・収支報告書）</h3>
+    <div class="callout warn fade">
+      <span class="ci">⚠️</span>
+      <div>
+        <b>これらのシートは直接入力できません</b>
+        データが追加されると行がずれていくため、直接入力すると内容が上書きされます。必ず以下の手順で操作してください。
+      </div>
+    </div>
+    <div class="card fade">
+      <div style="font-weight:700; font-size:14px; margin-bottom:12px;">正しい操作手順（共通）</div>
+      <div class="steps" style="margin:0;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>年月で絞り込みを行う</h4>
+            <p>該当月のデータだけが表示された状態にします。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>表をコピー → 別の（空の）シートに「値のみ貼り付け」</h4>
+            <p>右クリック →「特殊貼り付け」→「値のみ貼り付け」を使用してください。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>コピー先のシートで書き込み・並び替えを行う</h4>
+            <p>元のシートには手を加えないでください。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2 fade">
+      <div class="card">
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px;">📊 収支報告書</div>
+        <p style="font-size:13px; color:var(--text-sub); line-height:1.8;">年月を入力すると、該当月のデータが取得できます。「集計」シートはシステム内部で使用するものなので編集しないでください。</p>
+      </div>
+      <div class="card">
+        <div style="font-weight:700; font-size:14px; margin-bottom:8px;">📊 月別売買入力データ</div>
+        <p style="font-size:13px; color:var(--text-sub); line-height:1.8;">「入金集計・出金集計」シートはDBからデータを取得するためのものです。直接編集しないでください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 困ったときは ── -->
+  <section class="section" id="support">
+    <div class="section-head fade">
+      <div class="section-icon red">🆘</div>
+      <div>
+        <div class="section-title">困ったときは</div>
+        <div class="section-desc">よくあるトラブルと対処法</div>
+      </div>
+    </div>
+
+    <div class="grid-2 fade">
+      <div class="card">
+        <div style="font-weight:700; font-size:14px; margin-bottom:10px; color:var(--red);">❓ ログインできない</div>
+        <p style="font-size:13px; color:var(--text-sub); line-height:1.8;">
+          ① パスワードの入力ミスがないか確認<br>
+          ② 「パスワードをお忘れですか？」からリセット<br>
+          ③ 解決しない場合はCONOCサポートへご連絡ください
+        </p>
+      </div>
+      <div class="card">
+        <div style="font-weight:700; font-size:14px; margin-bottom:10px; color:var(--red);">❓ ファイルが開けない</div>
+        <p style="font-size:13px; color:var(--text-sub); line-height:1.8;">
+          ① Googleアカウントにログインしているか確認<br>
+          ② URLを正しくコピー・貼り付けできているか確認<br>
+          ③ 共有権限が付与されているかCONOCへ確認
+        </p>
+      </div>
+      <div class="card">
+        <div style="font-weight:700; font-size:14px; margin-bottom:10px; color:var(--red);">❓ Meetの音声が聞こえない</div>
+        <p style="font-size:13px; color:var(--text-sub); line-height:1.8;">
+          ① マイク・カメラの許可が「許可済み」か確認<br>
+          ② パソコンのスピーカー音量を確認<br>
+          ③ ブラウザを再読み込み（F5キー）してみる
+        </p>
+      </div>
+      <div class="card">
+        <div style="font-weight:700; font-size:14px; margin-bottom:10px; color:var(--red);">❓ 入力内容が消えてしまった</div>
+        <p style="font-size:13px; color:var(--text-sub); line-height:1.8;">
+          ① 正しい内容を入力し直す<br>
+          ② カスタムメニュー →「数式再設定」を実行する<br>
+          ③ 自動保存により大幅なデータ消失は通常発生しません
+        </p>
+        <div style="margin-top:14px; padding:12px 14px; background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; font-size:12.5px; line-height:1.8; color:#7c2d12;">
+          <strong>※ CONOCシステムをご利用の場合のご注意</strong><br>
+          今回お渡ししているCONOCシステムでは、セルに入力・編集を行うとバックグラウンドで自動処理（GAS）が動作し、セルの着色などが自動で行われます。このため、<strong>「元に戻す（Ctrl+Z）」が正常に機能しない場合があります。</strong><br>
+          誤入力があった場合は、<strong>①誤入力した内容を一度削除し、②カスタムメニューから「数式再設定」を実行して</strong>から、正しい内容を入力し直してください。
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade" style="background: linear-gradient(135deg, #eff6ff, #f0f9ff); border-color: #bfdbfe; padding: 36px;">
+      <div style="text-align:center; margin-bottom:28px;">
+        <div style="font-size:18px; font-weight:700; color:var(--primary-dark);">お困りのときは担当者へご連絡ください</div>
+        <p style="font-size:13.5px; color:var(--text-sub); margin-top:6px;">上記を試しても解決しない場合は、お気軽にお問い合わせください。</p>
+      </div>
+
+      <!-- 名刺デザイン -->
+      <div style="
+        position: relative;
+        width: 420px;
+        height: 255px;
+        margin: 0 auto;
+        background: #f5f5f0;
+        border-radius: 10px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.1);
+        overflow: hidden;
+        font-family: 'Hiragino Sans', 'Yu Gothic Medium', 'Meiryo', sans-serif;
+      ">
+        <!-- 右上ティールコーナー -->
+        <div style="
+          position: absolute;
+          top: 0; right: 0;
+          width: 100%; height: 100%;
+          background: #4A99D0;
+          clip-path: polygon(57% 0%, 100% 0%, 100% 100%, 72% 100%);
+        "></div>
+
+        <!-- CONOCロゴ文字 -->
+        <div style="
+          position: absolute;
+          top: 20px; right: 22px;
+          color: #fff;
+          text-align: right;
+          line-height: 1.3;
+        ">
+          <div style="font-size: 19px; font-weight: 300; letter-spacing: 0.18em;">CONOC</div>
+          <div style="font-size: 7.5px; opacity: 0.85; letter-spacing: 0.04em;">https://conoc-dx.co.jp</div>
+        </div>
+
+        <!-- 左側コンテンツ -->
+        <div style="position: absolute; top: 0; left: 0; width: 58%; height: 100%; padding: 26px 18px 20px 26px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 9.5px; color: #888; line-height: 1.7; margin-bottom: 8px;">カスタマーサクセス<br>リーダー</div>
+            <div style="font-size: 23px; font-weight: 700; color: #1a1a1a; letter-spacing: 0.08em; margin-bottom: 3px;">髙田　優希</div>
+            <div style="font-size: 10px; color: #4A99D0; letter-spacing: 0.06em; margin-bottom: 16px;">TAKADA Yuuki</div>
+            <div style="font-size: 10px; color: #444;">
+              <a href="mailto:yuuki.takada@conoc.jp" style="color:#444; text-decoration:none;">yuuki.takada@conoc.jp</a>
+            </div>
+          </div>
+          <div style="font-size: 9px; color: #888; line-height: 1.9;">
+            株式会社CONOC<br>
+            〒206-0042 東京都多摩市山下 1-12-12 福満ビル 2F<br>
+            携帯 080-7159-2328（平日 9:00〜18:00）<br>
+            フリーダイヤル 0120-961-054
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div style="background: var(--sidebar-bg); color: #475569; padding: 32px 80px; font-size: 12.5px; display:flex; justify-content:space-between; align-items:center;">
+    <div>
+      <img src="images/tnk-logo.png" style="height:24px; filter:brightness(0) invert(0.7); vertical-align:middle; margin-right:8px;">
+      <span>株式会社TNK様 — Google Workspace 利用ガイド</span>
+    </div>
+    <div>作成: CONOC カスタマーサクセスチーム</div>
+  </div>
+
+</main>
+
+<script>
+  // ── Fade in on scroll ──
+  const fadeEls = document.querySelectorAll('.fade');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); } });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // ── Active nav on scroll ──
+  const sections = document.querySelectorAll('section[id], div.hero');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('section[id]').forEach(s => sectionObserver.observe(s));
+
+  // ── Mobile menu ──
+  const menuBtn = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+
+  menuBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+  });
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+  });
+
+  // Close sidebar on nav click (mobile)
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    });
+  });
+</script>
+</body>
+</html>
